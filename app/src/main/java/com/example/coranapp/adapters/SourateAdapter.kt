@@ -35,7 +35,7 @@ class SourateAdapter(
 
         // Mettre à jour l'icône de favori
         val favoriteIcon = if (currentItem.isFavorite) {
-            R.drawable.ic_bookmark
+            R.drawable.ic_bookmark_filled
         } else {
             R.drawable.ic_bookmark
         }

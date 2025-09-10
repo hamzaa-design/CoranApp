@@ -1,4 +1,4 @@
-package com.example.coranapp.com.example.coranapp
+package com.example.coranapp
 
 import android.os.Bundle
 import android.widget.ImageView
@@ -7,27 +7,26 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentActivity
 import androidx.viewpager2.adapter.FragmentStateAdapter
 import androidx.viewpager2.widget.ViewPager2
-import com.example.coranapp.R
-import com.example.coranapp.fragments.FavoritesFragment // Ajoutez cette ligne
-import com.example.coranapp.fragments.JuzFragment      // Ajoutez cette ligne
-import com.example.coranapp.fragments.SourateFragment // Ajoutez cette ligne
+import com.example.coranapp.databinding.ActivityMainBinding
+import com.example.coranapp.fragments.FavoritesFragment
+import com.example.coranapp.fragments.JuzFragment
+import com.example.coranapp.fragments.SourateFragment
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
 
 class MainActivity : AppCompatActivity() {
-    private lateinit var viewPager: ViewPager2
-    private lateinit var tabLayout: TabLayout
+    private lateinit var binding: ActivityMainBinding
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_main)
+
+        // Initialiser le binding
+        binding = ActivityMainBinding.inflate(layoutInflater)
+        setContentView(binding.root)
 
         // Configuration de la ViewPager et des tabs
-        viewPager = findViewById(R.id.viewPager)
-        tabLayout = findViewById(R.id.tabLayout)
-
         setupViewPager()
-        TabLayoutMediator(tabLayout, viewPager) { tab, position ->
+        TabLayoutMediator(binding.tabLayout, binding.viewPager) { tab, position ->
             when (position) {
                 0 -> tab.text = "SOURATE"
                 1 -> tab.text = "JUZ'"
@@ -52,7 +51,7 @@ class MainActivity : AppCompatActivity() {
         adapter.addFragment(SourateFragment(), "SOURATE")
         adapter.addFragment(JuzFragment(), "JUZ'")
         adapter.addFragment(FavoritesFragment(), "FAVORIS")
-        viewPager.adapter = adapter
+        binding.viewPager.adapter = adapter
     }
 
     private fun showSearchDialog() {

@@ -33,6 +33,11 @@ android {
     kotlinOptions {
         jvmTarget = "1.8"
     }
+
+    // Ajoutez cette section pour activer le View Binding
+    buildFeatures {
+        viewBinding = true
+    }
 }
 
 dependencies {

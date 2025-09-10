@@ -1,5 +1,6 @@
 package com.example.coranapp.fragments
 
+import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -8,6 +9,7 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.coranapp.R
+import com.example.coranapp.SourateDetailActivity
 import com.example.coranapp.adapters.SourateAdapter
 import com.example.coranapp.data.QuranDataSource
 import com.example.coranapp.models.Sourate
@@ -28,7 +30,7 @@ class FavoritesFragment : Fragment() {
         recyclerView.layoutManager = LinearLayoutManager(activity)
         recyclerView.setHasFixedSize(true)
 
-        // Charger les favoris (pour l'instant, données factices)
+        // Charger les favoris
         loadFavorites()
 
         // Configurer l'adaptateur
@@ -50,18 +52,19 @@ class FavoritesFragment : Fragment() {
     }
 
     private fun loadFavorites() {
-        // Pour l'instant, données factices
-        // TODO: Implémenter le chargement des favoris depuis le stockage
+        // Implémenter le chargement des favoris depuis le stockage
         favoriteSourates = QuranDataSource.getSourates().filter { it.isFavorite }
     }
 
     private fun openSourate(sourate: Sourate) {
-        // Implémenter l'ouverture de la sourate
+        val intent = Intent(activity, SourateDetailActivity::class.java).apply {
+            putExtra("SOURATE_EXTRA", sourate)
+        }
+        startActivity(intent)
     }
 
     private fun removeFromFavorites(sourate: Sourate) {
         // Implémenter la suppression des favoris
-        // TODO: Implémenter la mise à jour du stockage
         sourate.isFavorite = false
         loadFavorites()
         adapter.notifyDataSetChanged()
